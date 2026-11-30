@@ -433,3 +433,65 @@ body.cnv-ui-dark .crm-conn-filter-select {
        deleting a connection has a real consequence (field mapping reset). */
     font-weight: 700;
 }
+
+/* Automatic sync card (autoSyncCard.js) */
+.crm-autosync {
+    margin-top: 22px;
+    background: var(--sf-surface);
+    border: 1px solid var(--sf-border);
+    border-radius: var(--sf-radius-lg);
+    padding: 18px;
+    box-shadow: var(--sf-shadow-1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.crm-autosync-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.crm-autosync-title { font-size: 16px; font-weight: 700; color: var(--sf-text); display: flex; align-items: center; gap: 8px; }
+.crm-autosync-title i { color: var(--sf-accent); }
+.crm-autosync-desc { margin: 0; font-size: 13px; color: var(--sf-text-muted); }
+
+.crm-autosync-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; color: var(--sf-text); }
+.crm-autosync-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.crm-autosync-switch-track {
+    width: 38px; height: 22px; border-radius: var(--sf-radius-pill);
+    background: var(--sf-border-strong); position: relative; transition: background var(--sf-dur-1) var(--sf-ease);
+}
+.crm-autosync-switch-track::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; transition: transform var(--sf-dur-1) var(--sf-ease);
+}
+.crm-autosync-switch input:checked + .crm-autosync-switch-track { background: var(--sf-success); }
+.crm-autosync-switch input:checked + .crm-autosync-switch-track::after { transform: translateX(16px); }
+.crm-autosync-switch input:focus-visible + .crm-autosync-switch-track { box-shadow: var(--sf-focus-ring); }
+.crm-autosync-switch input:disabled + .crm-autosync-switch-track { opacity: 0.5; }
+
+.crm-autosync-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.crm-autosync-interval {
+    height: 36px; padding: 0 10px; font-size: 13px; color: var(--sf-text);
+    background: var(--sf-surface); border: 1px solid var(--sf-border-strong); border-radius: var(--sf-radius-sm);
+}
+.crm-autosync-run-now { font-size: 13px; padding: 7px 14px; white-space: nowrap; }
+.crm-autosync-message { font-size: 13px; color: var(--sf-success); }
+.crm-autosync-message--error { color: var(--sf-error); }
+.crm-autosync-schedule { font-size: 13px; color: var(--sf-text-muted); }
+
+.crm-autosync-journal-title { font-size: 13px; font-weight: 700; color: var(--sf-text); margin-top: 4px; }
+.crm-autosync-empty { margin: 0; font-size: 13px; color: var(--sf-text-muted); }
+.crm-autosync-runs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sf-border); }
+.crm-autosync-run { padding: 8px 0; border-bottom: 1px solid var(--sf-border); font-size: 13px; }
+.crm-autosync-run-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.crm-autosync-run-time { min-width: 130px; color: var(--sf-text); }
+.crm-autosync-run-trigger { min-width: 80px; color: var(--sf-text-muted); }
+.crm-autosync-run-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.crm-autosync-chip {
+    padding: 2px 8px; border-radius: var(--sf-radius-pill); font-size: 12px;
+    background: var(--sf-surface-tile); color: var(--sf-text-muted);
+}
+.crm-autosync-chip--ok { background: var(--sf-success-bg); color: var(--sf-success); }
+.crm-autosync-chip--warn { background: var(--sf-warning-bg); color: var(--sf-warning); }
+.crm-autosync-chip--error { background: var(--sf-error-bg); color: var(--sf-error); }
+.crm-autosync-problems { margin: 6px 0 0 142px; padding: 0; list-style: none; color: var(--sf-text-muted); font-size: 12px; }
+@media (max-width: 600px) {
+    .crm-autosync-problems { margin-left: 0; }
+}

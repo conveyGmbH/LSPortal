@@ -133,6 +133,10 @@
                     unsubscribeConnectionChanged();
                     unsubscribeConnectionChanged = null;
                 }
+                if (disposeAutoSync) {
+                    disposeAutoSync();
+                    disposeAutoSync = null;
+                }
                 if (catalogContainer) {
                     catalogContainer.innerHTML = "";
                 }
@@ -311,6 +315,7 @@
                         "</select>" +
                     "</div>" +
                     '<div class="crm-conn-grid"></div>' +
+                    '<div class="crm-autosync-slot"></div>' +
                     // Confirmation modal for deleting the active connection —
                     // hidden until a "disconnect" action is clicked.
                     '<div class="sf-modal-overlay crm-conn-delete-overlay" style="display:none;" role="presentation">' +
@@ -327,6 +332,7 @@
                     "</div>";
 
                 renderCardsGrid(statusById, activeProviderId);
+                renderAutoSync(activeProviderId);
 
                 var searchInput = catalogContainer.querySelector(".crm-conn-search-input");
                 searchInput.addEventListener("input", function () {
@@ -341,6 +347,16 @@
                         renderCardsGrid(statusById, activeProviderId);
                     });
                 }
+            }
+
+            // The automatic sync only exists for Salesforce so far.
+            var disposeAutoSync = null;
+            function renderAutoSync(activeProviderId) {
+                if (disposeAutoSync) { disposeAutoSync(); disposeAutoSync = null; }
+                var slot = catalogContainer.querySelector(".crm-autosync-slot");
+                if (!slot || activeProviderId !== "salesforce" || !that.binding.eventId ||
+                    !(CrmConnections.AutoSyncCard && CrmConnections.AutoSyncCard.render)) { return; }
+                disposeAutoSync = CrmConnections.AutoSyncCard.render(slot, that.binding.eventId);
             }
 
             function showDeleteConfirm(providerLabel, onConfirm) {
