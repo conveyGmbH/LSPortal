@@ -166,7 +166,9 @@
             switchLabelEl.textContent = enabledEl.checked ? t("crmAutoSync.enabled", "Enabled") : t("crmAutoSync.disabled", "Disabled");
             scheduleEl.innerHTML = plan && plan.enabled
                 ? esc(t("crmAutoSync.lastRun", "Last run: {0}", formatTime(plan.lastRunAt))) + " · " + esc(t("crmAutoSync.nextRun", "Next run: {0}", formatTime(plan.nextRunAt)))
-                : esc(t("crmAutoSync.off", "Automatic sync is off for this event."));
+                : plan && plan.pausedReason
+                    ? esc(t("crmAutoSync.paused", "Paused because the Salesforce connection was lost. Reconnect if needed, then switch the sync on again."))
+                    : esc(t("crmAutoSync.off", "Automatic sync is off for this event."));
         }
 
         function loadRuns() {

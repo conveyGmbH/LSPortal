@@ -2524,6 +2524,7 @@
     "crmAutoSync.title": "Automatic sync",
     "crmAutoSync.enabled": "Enabled",
     "crmAutoSync.disabled": "Disabled",
+    "crmAutoSync.paused": "Paused because the Salesforce connection was lost. Reconnect if needed, then switch the sync on again.",
     "crmAutoSync.description": "New leads of this event are sent to Salesforce automatically, 15 minutes after the scan at the earliest, with the field mapping from CRM Settings.",
     "crmAutoSync.frequency": "Frequency",
     "crmAutoSync.runNow": "Send now",

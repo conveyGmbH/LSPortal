@@ -2527,6 +2527,7 @@
     "crmAutoSync.title": "Automatische Synchronisierung",
     "crmAutoSync.enabled": "Aktiv",
     "crmAutoSync.disabled": "Inaktiv",
+    "crmAutoSync.paused": "Pausiert, weil die Salesforce Verbindung getrennt wurde. Bei Bedarf neu verbinden und die Synchronisation wieder einschalten.",
     "crmAutoSync.description": "Neue Leads dieser Veranstaltung werden automatisch an Salesforce gesendet, frühestens 15 Minuten nach dem Scan, mit dem Feld-Mapping aus den CRM-Einstellungen.",
     "crmAutoSync.frequency": "Häufigkeit",
     "crmAutoSync.runNow": "Jetzt senden",
