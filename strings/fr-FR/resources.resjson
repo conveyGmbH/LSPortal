@@ -2504,6 +2504,7 @@
     "crmExport.showCount": "Afficher :",
     "crmExport.showAll": "Tous",
     "crmExport.cancelLoading": "Annuler",
+    "crmExport.stoppingLoad": "Arrêt après la page en cours…",
     "crmExport.loadingCount": "{0} chargés…",
     "crmExport.loadingProgress": "{0} / {1} chargés ({2}%)",
     "sforce.loadingData": "Chargement des données du lead...",
