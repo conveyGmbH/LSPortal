@@ -25,11 +25,14 @@
     // real adapter (DynamicsLeadLib, registered on script load) backed by
     // dynamics-backend's centralized Azure AD app — same multi-tenant-app
     // model as Salesforce/HubSpot.
+    // Pipedrive and the automatic sync have no production backend yet: shown on localhost only.
+    var IS_LOCAL_DEV = ["localhost", "127.0.0.1"].indexOf(window.location.hostname) !== -1;
+
     var CATALOG = [
         { id: "salesforce", label: "Salesforce", icon: "crm-icon-salesforce", iconColor: "#00a1e0", badge: null, descKey: "crmConnections.descSalesforce", description: "Push leads to Leads/Contacts; bidirectional sync.", auth: "OAuth 2.0" },
         { id: "hubspot", label: "HubSpot", icon: "crm-icon-hubspot", iconColor: "#ff7a59", badge: null, descKey: "crmConnections.descHubspot", description: "Contacts, notes & files sync.", auth: "OAuth 2.0" },
         { id: "dynamics", label: "MS Dynamics 365", icon: "crm-icon-dynamics", iconColor: "#0078d4", badge: null, descKey: "crmConnections.descDynamics", description: "Sync with Dynamics Sales & Customer Insights.", auth: "OAuth 2.0" },
-        { id: "pipedrive", label: "Pipedrive", icon: "crm-icon-pipedrive", iconColor: "#017737", badge: null, descKey: "crmConnections.descPipedrive", description: "Persons, organizations, notes & files sync.", auth: "OAuth 2.0" }
+        { id: "pipedrive", label: "Pipedrive", icon: "crm-icon-pipedrive", iconColor: "#017737", badge: IS_LOCAL_DEV ? null : "soon", descKey: "crmConnections.descPipedrive", description: "Persons, organizations, notes & files sync.", auth: "OAuth 2.0" }
     ];
 
     // A cold provider backend (Dynamics measured at ~13 s) must not hold up
@@ -354,7 +357,7 @@
             function renderAutoSync(activeProviderId) {
                 if (disposeAutoSync) { disposeAutoSync(); disposeAutoSync = null; }
                 var slot = catalogContainer.querySelector(".crm-autosync-slot");
-                if (!slot || activeProviderId !== "salesforce" || !that.binding.eventId ||
+                if (!IS_LOCAL_DEV || !slot || activeProviderId !== "salesforce" || !that.binding.eventId ||
                     !(CrmConnections.AutoSyncCard && CrmConnections.AutoSyncCard.render)) { return; }
                 disposeAutoSync = CrmConnections.AutoSyncCard.render(slot, that.binding.eventId);
             }
@@ -573,7 +576,7 @@
             function reload() {
                 var checks = CATALOG.map(function (entry) {
                     var adapter = window.CrmProviders && CrmProviders.getAdapter(entry.id);
-                    if (!adapter || adapter.id !== entry.id || typeof adapter.checkConnection !== "function") {
+                    if (entry.badge === "soon" || !adapter || adapter.id !== entry.id || typeof adapter.checkConnection !== "function") {
                         return Promise.resolve({ id: entry.id, connected: false });
                     }
                     var timedOut = new Promise(function (resolve) {
