@@ -1494,6 +1494,8 @@ thead .sf-fieldmap-table__col-name { z-index: 2; }
 .sf-cl-btn-toggle svg { transition: transform var(--sf-dur-2) var(--sf-ease); }
 .sf-cl-btn-toggle.active svg { transform: rotate(45deg); }
 .sf-cl-count { font-size: 12px; color: var(--sf-text-2); }
+.sf-cl-load-progress { align-items: center; gap: 8px; font-size: 12px; color: var(--sf-text-2); }
+.sf-cl-load-progress__track { width: 140px; }
 
 /* Filter bar: neutral translucent surface; inputs read like normal fields
    in both light and dark. */
@@ -1633,7 +1635,8 @@ thead .sf-fieldmap-table__col-name { z-index: 2; }
 .sf-cl-status-pill.pill-vollstaendig.active { background: #2563eb; border-color: #2563eb; }
 .sf-cl-status-pill.pill-unvollstaendig.active { background: #9333ea; border-color: #9333ea; }
 .sf-cl-status-pill.pill-complete-all.active { background: var(--sf-accent); border-color: var(--sf-accent); }
-#sf-cl-completeness-select {
+#sf-cl-completeness-select,
+#sf-cl-limit-select {
     height: 38px; font-size: 12px; font-weight: 600;
     padding: 0 30px 0 12px;
     border-radius: var(--sf-radius-sm);
@@ -1648,8 +1651,11 @@ thead .sf-fieldmap-table__col-name { z-index: 2; }
     background-position: right 11px center;
     transition: border-color var(--sf-dur-1) var(--sf-ease);
 }
-#sf-cl-completeness-select:hover { border-color: var(--sf-accent); }
-body.cnv-ui-dark #sf-cl-completeness-select {
+#sf-cl-completeness-select:hover,
+#sf-cl-limit-select:hover:not(:disabled) { border-color: var(--sf-accent); }
+#sf-cl-limit-select:disabled { opacity: 0.6; cursor: progress; }
+body.cnv-ui-dark #sf-cl-completeness-select,
+body.cnv-ui-dark #sf-cl-limit-select {
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a6adba' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 

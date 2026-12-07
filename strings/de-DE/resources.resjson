@@ -2569,5 +2569,10 @@
     "crmSettings.inactiveFieldsSub": "Nicht exportiert",
     "crmSettings.customFieldsSub": "Benutzerdefiniert",
     "crmExport.loadMore": "Mehr laden",
+    "crmExport.showCount": "Anzeigen:",
+    "crmExport.showAll": "Alle",
+    "crmExport.cancelLoading": "Abbrechen",
+    "crmExport.loadingCount": "{0} geladen…",
+    "crmExport.loadingProgress": "{0} / {1} geladen ({2}%)",
     "sforce.loadingData": "Lead-Daten werden geladen..."
 }		
