@@ -212,6 +212,11 @@
                     that.binding.AnzMandantLizenz = 0;
                 }
                 if (result && result.AnzInaktiveBenutzer) {
+                    if (result.AnzInaktiveBenutzer !== that.binding.AnzInaktiveBenutzer) {
+                        that.binding.showMessage = true;
+                    } else {
+                        that.binding.showMessage = false;
+                    }
                     that.binding.AnzInaktiveBenutzer = result.AnzInaktiveBenutzer;
                 } else {
                     that.binding.AnzInaktiveBenutzer = 0;
@@ -1054,7 +1059,7 @@
                                 that.binding.dataEmployee.errorLicenseExceeded = true;
                                 that.binding.dataEmployee.errorLicenseExceededText = getResourceText("genDataEmployee.licenseLimitReach1");
                             }
-                            if (that.binding.AnzAktiveLizenz === that.binding.AnzMandantLizenz && that.binding.AnzInaktiveBenutzer > 0) {
+                            if (that.binding.AnzAktiveLizenz === that.binding.AnzMandantLizenz && that.binding.showMessage) {
                                 //alert(getResourceText("genDataEmployee.exceededLicence"));
                                 that.binding.dataEmployee.errorLicenseExceeded = true;
                                 that.binding.dataEmployee.errorLicenseExceededText = that.binding.dataEmployee.errorLicenseExceededText + that.binding.AnzInaktiveBenutzer + getResourceText("genDataEmployee.licenseLimitReach2");
