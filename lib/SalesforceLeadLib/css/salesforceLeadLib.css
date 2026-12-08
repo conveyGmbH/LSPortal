@@ -1496,6 +1496,12 @@ thead .sf-fieldmap-table__col-name { z-index: 2; }
 .sf-cl-count { font-size: 12px; color: var(--sf-text-2); }
 .sf-cl-load-progress { align-items: center; gap: 8px; font-size: 12px; color: var(--sf-text-2); }
 .sf-cl-load-progress__track { width: 140px; }
+/* The fill is a <span> inside a flex item: inline, it ignores its width. */
+.sf-cl-load-progress__track .sf-progress__bar { display: block; }
+.sf-cl-load-progress__track .sf-cl-load-progress__fill--indeterminate {
+    width: 40% !important;
+    animation: sf-progress-sweep 1.2s ease-in-out infinite;
+}
 
 /* Filter bar: neutral translucent surface; inputs read like normal fields
    in both light and dark. */
