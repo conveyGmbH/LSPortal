@@ -25,6 +25,9 @@
     // real adapter (DynamicsLeadLib, registered on script load) backed by
     // dynamics-backend's centralized Azure AD app — same multi-tenant-app
     // model as Salesforce/HubSpot.
+    // Pipedrive has no production backend yet: offered on localhost only.
+    var IS_LOCAL_DEV = ["localhost", "127.0.0.1"].indexOf(window.location.hostname) !== -1;
+
     var CATALOG = [
         { id: "salesforce", label: "Salesforce", icon: "crm-icon-salesforce", iconColor: "#00a1e0", badge: null, descKey: "crmConnections.descSalesforce", description: "Push leads to Leads/Contacts; bidirectional sync.", auth: "OAuth 2.0" },
         { id: "hubspot", label: "HubSpot", icon: "crm-icon-hubspot", iconColor: "#ff7a59", badge: null, descKey: "crmConnections.descHubspot", description: "Contacts, notes & files sync.", auth: "OAuth 2.0" },
